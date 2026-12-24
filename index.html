@@ -15,7 +15,6 @@
     --paper: #fffdf8;
     --butter: #fff3c4;
     --sun: #ffd54f;
-    --amber: #f59e0b;
     --coral: #ff8a3d;
     --berry: #e85d75;
     --ink: #4a2e10;
@@ -84,7 +83,7 @@
     align-items: center;
     gap: 6px;
     border: 1.5px solid rgba(201, 120, 26, 0.25);
-    background: rgba(255, 253, 248, 0.9);
+    background: rgba(255, 253, 248, 0.92);
     color: var(--ink);
     border-radius: 999px;
     padding: 8px 14px;
@@ -123,13 +122,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 68px 16px 36px;
+    padding: 64px 16px 36px;
   }
 
   .card {
     background: var(--paper);
     border-radius: var(--radius-card);
-    padding: 26px 22px 28px;
+    padding: 24px 20px 26px;
     max-width: 430px;
     width: 100%;
     text-align: center;
@@ -172,24 +171,19 @@
     transition: width 0.3s ease, background 0.3s ease;
   }
 
-  .step-dot.active {
-    width: 24px;
-    background: var(--coral);
-  }
+  .step-dot.active { width: 24px; background: var(--coral); }
+  .step-dot.done { background: var(--sun); }
 
-  .step-dot.done {
-    background: var(--sun);
-  }
-
+  /* Polaroid frames — preserve full uncropped photos */
   .polaroid {
     position: relative;
     background: #ffffff;
-    padding: 9px 9px 14px;
+    padding: 8px 8px 12px;
     border-radius: 16px;
     box-shadow: 0 10px 24px rgba(130, 82, 12, 0.14);
     border: 1px solid rgba(201, 120, 26, 0.14);
     margin: 0 auto 18px;
-    max-width: 260px;
+    max-width: 268px;
     transition: transform 0.35s ease;
   }
 
@@ -201,22 +195,15 @@
     transform: translateX(-50%) rotate(-2deg);
     width: 68px;
     height: 20px;
-    background: rgba(255, 224, 130, 0.72);
+    background: rgba(255, 224, 130, 0.78);
     border-radius: 3px;
     box-shadow: 0 2px 5px rgba(166, 108, 12, 0.1);
+    z-index: 2;
   }
 
   .polaroid.wide { max-width: 100%; }
-  .polaroid.tilt-left { transform: rotate(-1.6deg); }
-  .polaroid.tilt-right { transform: rotate(1.6deg); }
-
-  .polaroid img {
-    width: 100%;
-    display: block;
-    border-radius: 10px;
-    object-fit: cover;
-    background: var(--butter);
-  }
+  .polaroid.tilt-left { transform: rotate(-1.4deg); }
+  .polaroid.tilt-right { transform: rotate(1.4deg); }
 
   .polaroid .caption {
     font-family: 'Caveat', cursive;
@@ -226,11 +213,68 @@
     line-height: 1.1;
   }
 
-  .img-apology { aspect-ratio: 1 / 1; object-position: 50% 66%; }
-  .img-upset { aspect-ratio: 1 / 1; object-position: 70% 18%; }
-  .img-happy-gif { aspect-ratio: 4 / 3; object-position: center; }
-  .img-prank-guy { aspect-ratio: 4 / 4.2; object-position: 50% 28%; }
-  .img-couple { aspect-ratio: 16 / 10; object-position: 50% 24%; }
+  /* Full-frame natural aspect ratio (ZERO cropping) */
+  .photo-natural {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    background: var(--butter);
+  }
+
+  /* Clean window for 01.40.53.jpeg (540x1200 IG Reel screenshot):
+     hides only empty black top bar (0..300px) & bottom nav (1110..1200px),
+     keeping full caption text + sad cat + video-call face */
+  .crop-meme {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 540 / 810;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #0d0d0d;
+  }
+
+  .crop-meme img {
+    position: absolute;
+    left: 0;
+    top: -37.04%; /* -300 / 810 */
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Clean window for 01.39.43.jpeg (720x1280 portrait):
+     hides only bare wall tiles above head (0..440px),
+     keeping full hair, face, tongue, hand, and shirt */
+  .crop-tongue {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+    aspect-ratio: 720 / 840;
+    overflow: hidden;
+    border-radius: 11px;
+    background: var(--butter);
+  }
+
+  .crop-tongue img {
+    position: absolute;
+    left: 0;
+    top: -52.38%; /* -440 / 840 */
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .box-gif {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 11px;
+    background: var(--butter);
+  }
 
   h1 {
     font-family: 'Caveat', cursive;
@@ -272,12 +316,11 @@
   .button-zone {
     position: relative;
     width: 100%;
-    min-height: 108px;
+    min-height: 92px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
     padding: 6px 0;
   }
 
@@ -288,7 +331,6 @@
     gap: 14px;
     flex-wrap: wrap;
     width: 100%;
-    position: relative;
   }
 
   button.btn {
@@ -419,7 +461,7 @@
     font-size: 0.78rem;
     font-weight: 600;
     color: #b5610f;
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.85);
     padding: 4px 10px;
     border-radius: 999px;
   }
@@ -430,24 +472,14 @@
     padding: 12px;
     cursor: default;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     animation: cardIn 0.35s ease;
   }
 
   .mystery-box.opened:hover { transform: none; }
 
-  .box-img {
-    width: 100%;
-    height: 175px;
-    object-fit: cover;
-    border-radius: 11px;
-    background: var(--butter);
-  }
-
-  .box-img.tongue-pic { object-position: 50% 66%; }
-
   .box-label {
-    font-size: 0.94rem;
+    font-size: 0.96rem;
     font-weight: 700;
     color: #b5610f;
   }
@@ -625,9 +657,12 @@
       <span class="step-dot" data-step="4"></span>
     </div>
 
+    <!-- VIEW 1: Apology -->
     <div id="apologyView" class="view-fade">
-      <div class="polaroid tilt-left">
-        <img id="apologyImage" class="img-apology" src="WhatsApp Image 2026-08-15 at 01.40.53.jpeg" alt="Sad cat meme" />
+      <div class="polaroid tilt-left" id="apologyPolaroid">
+        <div id="apologyMedia" class="crop-meme">
+          <img id="apologyImage" src="WhatsApp Image 2026-08-15 at 01.40.53.jpeg" alt="Sad cat meme with caption" />
+        </div>
         <div class="caption" id="apologyCaption">me right now</div>
       </div>
 
@@ -649,9 +684,10 @@
       <p id="noMessage" aria-live="polite"></p>
     </div>
 
+    <!-- VIEW 2: Fake Gift Boxes -->
     <div id="fakeGiftsView" class="view-fade" hidden>
-      <div class="polaroid tilt-right" style="max-width: 220px;">
-        <img class="img-happy-gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Happy kitten giving a kiss" />
+      <div class="polaroid tilt-right" style="max-width: 240px;">
+        <img class="photo-natural" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Happy kitten giving a kiss" />
         <div class="caption">thank youuuu</div>
       </div>
 
@@ -679,11 +715,12 @@
       </button>
     </div>
 
+    <!-- VIEW 3: Prank Reveal -->
     <div id="prankView" class="view-fade" hidden>
       <h1 style="color: #e85d75; font-size: clamp(2.8rem, 9vw, 3.3rem);">GOTCHA!! 🤭</h1>
 
-      <div class="polaroid tilt-left" style="max-width: 250px;">
-        <img class="img-prank-guy" src="WhatsApp Image 2026-08-15 at 01.52.57.jpeg" alt="Cheeky smile" />
+      <div class="polaroid tilt-left" style="max-width: 255px;">
+        <img class="photo-natural" src="WhatsApp Image 2026-08-15 at 01.52.57.jpeg" alt="Cheeky smile" />
         <div class="caption">guilty as charged</div>
       </div>
 
@@ -695,9 +732,10 @@
       </button>
     </div>
 
+    <!-- VIEW 4: Real Gifts -->
     <div id="realGiftsView" class="view-fade" hidden>
       <div class="polaroid wide tilt-right">
-        <img class="img-couple" src="WhatsApp Image 2026-08-15 at 01.42.00.jpeg" alt="Both of us being goofy together" />
+        <img class="photo-natural" src="WhatsApp Image 2026-08-15 at 01.42.00.jpeg" alt="Both of us being goofy together" />
         <div class="caption">us, always 💛</div>
       </div>
 
@@ -745,9 +783,10 @@
       </button>
     </div>
 
+    <!-- VIEW 5: Final Keepsake Ticket -->
     <div id="ticketView" class="view-fade" hidden>
       <div class="polaroid wide tilt-left">
-        <img class="img-couple" src="WhatsApp Image 2026-08-15 at 01.42.00.jpeg" alt="Both of us" />
+        <img class="photo-natural" src="WhatsApp Image 2026-08-15 at 01.42.00.jpeg" alt="Both of us" />
         <div class="caption">deal sealed!</div>
       </div>
 
@@ -820,19 +859,19 @@
   const musicBtn = document.getElementById('musicBtn');
   const musicLabel = document.getElementById('musicLabel');
 
-  function syncMusicUI() {
+  function syncMusicUI(failed) {
     const playing = !bgMusic.paused && !bgMusic.ended;
     musicBtn.classList.toggle('playing', playing);
     musicBtn.setAttribute('aria-pressed', String(playing));
-    musicLabel.textContent = playing ? 'Playing' : 'Paused';
+    musicLabel.textContent = playing ? 'Playing' : (failed ? 'Play song' : 'Paused');
   }
 
   musicBtn.addEventListener('click', () => {
     if (bgMusic.paused) {
-      bgMusic.play().then(syncMusicUI).catch(() => syncMusicUI());
+      bgMusic.play().then(() => syncMusicUI(false)).catch(() => syncMusicUI(true));
     } else {
       bgMusic.pause();
-      syncMusicUI();
+      syncMusicUI(false);
     }
   });
 
@@ -861,6 +900,7 @@
   const yesBtn = document.getElementById('yesBtn');
   const noBtn = document.getElementById('noBtn');
   const noMsgEl = document.getElementById('noMessage');
+  const apologyMedia = document.getElementById('apologyMedia');
   const apologyImg = document.getElementById('apologyImage');
   const apologyCaption = document.getElementById('apologyCaption');
 
@@ -878,8 +918,9 @@
     noCount++;
 
     if (noCount === 1) {
+      apologyMedia.className = '';
       apologyImg.src = "WhatsApp Image 2026-08-15 at 01.30.24.jpeg";
-      apologyImg.className = "img-upset";
+      apologyImg.className = "photo-natural";
       apologyImg.alt = "Upset Shonna thinking";
       apologyCaption.textContent = "okay I see the pout...";
     }
@@ -919,7 +960,7 @@
   yesBtn.addEventListener('click', () => {
     musicBtn.hidden = false;
     bgMusic.volume = 0.55;
-    bgMusic.play().then(syncMusicUI).catch(() => syncMusicUI());
+    bgMusic.play().then(() => syncMusicUI(false)).catch(() => syncMusicUI(true));
     burstConfetti();
     goToView(1);
   });
@@ -928,36 +969,23 @@
   const boxProgress = document.getElementById('boxProgress');
   const afterFakeBtn = document.getElementById('afterFakeBtn');
 
-  const fakeContents = {
-    1: {
-      src: "https://media.giphy.com/media/nR4L10XlJcSeQ/giphy.gif",
-      alt: "Surprised cat saying no",
-      cls: "box-img",
-      label: "EMPTY! POPAT! 😹"
-    },
-    2: {
-      src: "WhatsApp Image 2026-08-15 at 01.39.43.jpeg",
-      alt: "Funny tongue out reaction",
-      cls: "box-img tongue-pic",
-      label: "Still empty! 😝"
-    },
-    3: {
-      src: "https://media.giphy.com/media/GeimqsH0TLDt4tScGw/giphy.gif",
-      alt: "Unbothered cat",
-      cls: "box-img",
-      label: "Nada. Nothing here. 😼"
-    }
-  };
-
   function openFakeBox(num) {
     const box = document.getElementById(`box${num}`);
     if (!box || box.classList.contains('opened')) return;
 
-    const data = fakeContents[num];
     box.classList.add('opened');
     box.disabled = true;
-    box.innerHTML = `<img src="${data.src}" alt="${data.alt}" class="${data.cls}" loading="lazy" />
-                     <div class="box-label">${data.label}</div>`;
+
+    if (num === 1) {
+      box.innerHTML = `<img src="https://media.giphy.com/media/nR4L10XlJcSeQ/giphy.gif" alt="Surprised cat saying no" class="box-gif" loading="lazy" />
+                       <div class="box-label">EMPTY! POPAT! 😹</div>`;
+    } else if (num === 2) {
+      box.innerHTML = `<div class="crop-tongue"><img src="WhatsApp Image 2026-08-15 at 01.39.43.jpeg" alt="Funny tongue out reaction" loading="lazy" /></div>
+                       <div class="box-label">Still empty! 😝</div>`;
+    } else if (num === 3) {
+      box.innerHTML = `<img src="https://media.giphy.com/media/GeimqsH0TLDt4tScGw/giphy.gif" alt="Unbothered cat" class="box-gif" loading="lazy" />
+                       <div class="box-label">Nada. Nothing here. 😼</div>`;
+    }
 
     boxesOpenedCount++;
     boxProgress.textContent = `${boxesOpenedCount} of 3 opened`;
@@ -1027,9 +1055,10 @@
 
   function replayAll() {
     noCount = 0;
+    apologyMedia.className = 'crop-meme';
+    apologyImg.className = '';
     apologyImg.src = "WhatsApp Image 2026-08-15 at 01.40.53.jpeg";
-    apologyImg.className = "img-apology";
-    apologyImg.alt = "Sad cat meme";
+    apologyImg.alt = "Sad cat meme with caption";
     apologyCaption.textContent = "me right now";
     yesBtn.style.padding = '';
     yesBtn.style.fontSize = '';
