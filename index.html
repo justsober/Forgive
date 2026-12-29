@@ -660,8 +660,8 @@
     <!-- VIEW 1: Apology -->
     <div id="apologyView" class="view-fade">
       <div class="polaroid tilt-left" id="apologyPolaroid">
-        <div id="apologyMedia" class="crop-meme">
-          <img id="apologyImage" src="WhatsApp Image 2026-08-15 at 01.40.53.jpeg" alt="Sad cat meme with caption" />
+        <div id="apologyMedia">
+          <img id="apologyImage" class="photo-natural" src="WhatsApp Image 2026-08-15 at 01.40.53.jpeg?v=2" alt="Opening photo" />
         </div>
         <div class="caption" id="apologyCaption">me right now</div>
       </div>
@@ -919,7 +919,7 @@
 
     if (noCount === 1) {
       apologyMedia.className = '';
-      apologyImg.src = "WhatsApp Image 2026-08-15 at 01.30.24.jpeg";
+      apologyImg.src = "WhatsApp Image 2026-08-15 at 01.30.24.jpeg?v=2";
       apologyImg.className = "photo-natural";
       apologyImg.alt = "Upset Shonna thinking";
       apologyCaption.textContent = "okay I see the pout...";
@@ -1055,10 +1055,10 @@
 
   function replayAll() {
     noCount = 0;
-    apologyMedia.className = 'crop-meme';
-    apologyImg.className = '';
-    apologyImg.src = "WhatsApp Image 2026-08-15 at 01.40.53.jpeg";
-    apologyImg.alt = "Sad cat meme with caption";
+    apologyMedia.className = '';
+    apologyImg.className = 'photo-natural';
+    apologyImg.src = "WhatsApp Image 2026-08-15 at 01.40.53.jpeg?v=2";
+    apologyImg.alt = "Opening photo";
     apologyCaption.textContent = "me right now";
     yesBtn.style.padding = '';
     yesBtn.style.fontSize = '';
